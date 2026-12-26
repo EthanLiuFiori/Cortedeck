@@ -51,4 +51,4 @@ For the physical fixture, use `pio run -e wroom_fixture` or compile through Ardu
 
 Run `node --test tests/*.test.js` with Node 22 or later. The tests exercise numerical decoding, automatic cue selection, baseline and artifact behavior, missing data, limits, preference handling, BLE command bytes, ACK handling and disconnects. The transport tests use a GATT test double. The browser simulator also uses the same telemetry decoder and policy as the live path.
 
-The test record and mapping from source documents to implementation are in [ENGINEERING.md](ENGINEERING.md). This release implements companion-side inference as requested. Autonomous offline wearable feedback, trained user profiles, human recordings, optical exposure measurements and final S3 PCB integration remain open.
+The test record and mapping from source documents to implementation are in [ENGINEERING.md](ENGINEERING.md). The browser performs inference during an active session.

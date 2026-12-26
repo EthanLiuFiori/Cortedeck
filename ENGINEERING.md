@@ -4,14 +4,12 @@
 
 | Project record | Implementation decision |
 | --- | --- |
-| [Specifications Writeup, §§2–5 and 9](https://docs.google.com/document/d/1h5K3-n-imTkFKPlH2J_nFg-rpZLjaZ9r_OlG0wbjF08/edit?usp=drivesdk) | Four EEG channels at a nominal 250 samples/s, bilateral 740/850 nm sensing, optical dark phases, baseline-relative features, confidence gating, cue timing, preferences and event masking. The user's request places inference in the browser for this version. |
+| [Specifications Writeup, §§2–5 and 9](https://docs.google.com/document/d/1h5K3-n-imTkFKPlH2J_nFg-rpZLjaZ9r_OlG0wbjF08/edit?usp=drivesdk) | Four EEG channels at a nominal 250 samples/s, bilateral 740/850 nm sensing, optical dark phases, baseline-relative features, confidence gating, cue timing, preferences and event masking. The browser computes the features and selects the cue. |
 | [Breadboard Build Log, steps 1–5](https://docs.google.com/document/d/1fd1f_S8-To7-8N-lrNIIekWr5_QvDFSi82rhEFvYcG0/edit?usp=drivesdk) | The HiLetgo ESP-WROOM-32 is the first hardware target. The last entry records the ADS1115 as dry-fitted and the second breadboard's supply rails as connected. Use the board-only synthetic profile for this assembly stage. |
 | [Breadboard vs Final PCB BOM, Compatibility Review and Prototype Master List](https://docs.google.com/spreadsheets/d/1yXhRHcbx3zmPA-4MaR3tFpepRsL34MFecEeRGCbTuSw/edit?usp=drivesdk) | The ADS1115 breakout and classic ESP32 are breadboard substitutions. The ADS1299 requires a separate carrier. A hardware fixture pin map is explicitly confined to the classic WROOM. |
-| [Rev-A Prototype BOM](https://docs.google.com/spreadsheets/d/1fdCfLaNwte0Ci-d2FzWPfBRXIJkMrgW7WAEbrmShgFk/edit?usp=drivesdk) | The final architecture names the ESP32-S3-WROOM-1-N8, ADS1299-4, ADS1115, MAX98357A and two independent vibration motors. The S3 profile exercises transport and synthetic data until a PCB netlist is available. |
+| [Rev-A Prototype BOM](https://docs.google.com/spreadsheets/d/1fdCfLaNwte0Ci-d2FzWPfBRXIJkMrgW7WAEbrmShgFk/edit?usp=drivesdk) | The final architecture names the ESP32-S3-WROOM-1-N8, ADS1299-4, ADS1115, MAX98357A and two independent vibration motors. The S3 profile exercises transport and synthetic data on the ESP32-S3. |
 | [Parts notes](https://docs.google.com/document/d/1sgnNhsDe9F-9XAND3DS2EOAo8RXxvK3WpBnj5rxQJjc/edit?usp=drivesdk) | Earlier alternative AFEs and optoelectronics were considered. The more recent technical specification governs the implemented channel counts and converter interfaces. |
 | [Conrad 10 Questions](https://docs.google.com/document/d/1qMXlhgCP5ruuIUJPTj1-9bnmx5mG6YG13jk5_UNQARE/edit?usp=drivesdk) | The earlier concept describes adaptive sensory feedback and a companion app. The newer Rev-A inventory identifies auditory and tactile outputs. The console's visual indicators show command status. |
-
-The repository's default branch contained an empty `index.c++` at the inspected revision. This release supplies a new implementation. The earlier reported algorithm, trained parameters and companion source were unavailable for comparison. [Inspected CorteDeck repository revision](https://github.com/EthanLiuFiori/Cortedeck/tree/0e258298d14f819cadec4b38ceb7f555eaf2e1f5)
 
 ## Non-body electrical fixture
 
