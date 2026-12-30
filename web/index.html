@@ -10,138 +10,146 @@
     <script defer src="app.js"></script>
   </head>
   <body>
-    <header>
-      <div class="brand">
-        <span class="logo" aria-hidden="true">∿</span>CorteDeck
-      </div>
-      <span class="sep"></span><span>Signal console</span
-      ><span class="status" id="source">Offline</span>
+    <header class="masthead">
+      <h1>CorteDeck</h1>
+      <span class="console-name">Signal console</span>
+      <span class="revision">Rev-A bench software</span>
     </header>
     <main>
-      <section class="title">
+      <section class="session" aria-label="Session">
         <div>
-          <h1>Session monitor</h1>
+          <h2 id="source">Offline</h2>
           <p id="description">
             Four EEG channels and bilateral optical telemetry.
           </p>
         </div>
         <div class="actions">
-          <button id="demo">Start demo</button
-          ><button class="primary" id="connect">Connect ESP32</button
-          ><button id="stop" disabled>Stop session</button>
+          <button id="demo">Start demo</button>
+          <button id="connect">Connect ESP32</button>
+          <button id="stop" disabled>Stop session</button>
         </div>
       </section>
-      <div class="strip">
-        <div><small>Session time</small><strong id="clock">00:00</strong></div>
-        <div><small>Controller</small><strong id="state">Idle</strong></div>
-        <div><small>Stream gaps</small><strong id="gaps">0</strong></div>
-        <div><small>Cues accepted</small><strong id="cues">0</strong></div>
-      </div>
-      <div class="layout">
+      <div class="workspace">
         <div class="signals">
-          <section class="card">
-            <div class="cardhead">
-              <div>
-                <h2>EEG waveforms</h2>
-                <p>Four differential channels · µV</p>
+          <section class="scope" aria-label="Signal monitor">
+            <div class="readouts">
+              <div class="elapsed">
+                <span>Session time</span> <b id="clock">00:00</b>
               </div>
-              <span>250 Hz</span>
+              <div><span>Stream gaps</span> <b id="gaps">0</b></div>
+              <div><span>Cues accepted</span> <b id="cues">0</b></div>
             </div>
-            <canvas
-              id="eegPlot"
-              aria-label="Four EEG voltage traces over the last four seconds"
-            ></canvas>
-          </section>
-          <section class="card">
-            <div class="cardhead">
-              <div>
-                <h2>Optical waveforms</h2>
-                <p>Illuminated minus dark · ADC counts</p>
+            <section class="bank">
+              <div class="bank-head">
+                <h2>EEG <small>µV</small></h2>
+                <span class="rate">250 Hz</span>
               </div>
-              <label class="inline"
-                >Wavelength
-                <select id="wave">
-                  <option>740 nm</option>
-                  <option>850 nm</option>
-                </select></label
-              >
-            </div>
-            <canvas
-              id="optPlot"
-              aria-label="Dark-corrected optical traces at left and right short and long separations"
-            ></canvas>
-          </section>
-          <section class="card">
-            <div class="cardhead">
-              <div>
-                <h2>Decision log</h2>
-                <p>Latest events in this session</p>
+              <canvas
+                id="eegPlot"
+                aria-label="Four differential EEG traces in microvolts over the last four seconds"
+              ></canvas>
+            </section>
+            <section class="bank">
+              <div class="bank-head">
+                <h2>Optical <small>dark-corrected counts</small></h2>
+                <label class="wavelength">
+                  <span>Wavelength</span>
+                  <select id="wave">
+                    <option>740 nm</option>
+                    <option>850 nm</option>
+                  </select>
+                </label>
               </div>
+              <canvas
+                id="optPlot"
+                aria-label="Dark-corrected optical traces at left and right short and long separations over twenty seconds"
+              ></canvas>
+            </section>
+          </section>
+          <section class="ledger" aria-labelledby="log-title">
+            <div class="section-head">
+              <h2 id="log-title">Decision log</h2>
               <button id="export" disabled>Export session</button>
             </div>
-            <div class="log" id="log" role="log"></div>
+            <div
+              class="log"
+              id="log"
+              role="log"
+              aria-labelledby="log-title"
+              tabindex="0"
+            ></div>
           </section>
         </div>
         <aside>
-          <section class="card">
-            <h2>Feedback policy</h2>
-            <p id="reason" aria-live="polite">Waiting for a session.</p>
-            <div class="meter"><span id="meter"></span></div>
-            <div class="metric">
-              <span>Reference deviation</span><b id="score">—</b>
+          <section class="policy" aria-labelledby="policy-title">
+            <h2 id="policy-title">Feedback policy</h2>
+            <div class="decision">
+              <strong id="state">Idle</strong>
+              <p id="reason" aria-live="polite">Waiting for a session.</p>
             </div>
-            <div class="metric">
-              <span>EEG θ / α / β share</span><b id="bands">—</b>
-            </div>
-            <div class="metric">
-              <span>Optical ΔOD residual</span><b id="od">—</b>
-            </div>
-            <label
-              >Cue routing<select id="route">
-                <option value="8">Automatic modality</option>
-                <option value="3">Bilateral haptics</option>
-                <option value="1">Left haptic</option>
-                <option value="2">Right haptic</option>
-                <option value="4">Audio</option>
-                <option value="7">Audio + bilateral haptics</option>
-                <option value="0">Log only</option>
-              </select></label
+            <dl class="metrics">
+              <div class="deviation">
+                <dt>Reference deviation</dt>
+                <dd>
+                  <span id="score">—</span
+                  ><span class="meter" aria-hidden="true"
+                    ><span id="meter"></span
+                  ></span>
+                </dd>
+              </div>
+              <div>
+                <dt>EEG θ / α / β share</dt>
+                <dd id="bands">—</dd>
+              </div>
+              <div>
+                <dt>Optical ΔOD residual</dt>
+                <dd id="od">—</dd>
+              </div>
+            </dl>
+            <label for="route">Cue routing</label>
+            <select id="route">
+              <option value="8">Automatic modality</option>
+              <option value="3">Bilateral haptics</option>
+              <option value="1">Left haptic</option>
+              <option value="2">Right haptic</option>
+              <option value="4">Audio</option>
+              <option value="7">Audio + bilateral haptics</option>
+              <option value="0">Log only</option>
+            </select>
+            <label class="range-label" for="limit"
+              >Level ceiling
+              <output id="levelValue" for="limit">15 / 25</output></label
             >
-            <label for="limit"
-              >Level ceiling <output id="levelValue">15 / 25</output></label
-            ><input id="limit" type="range" min="0" max="25" value="15" />
-            <div class="outputs" aria-label="Accepted cue channels">
+            <input id="limit" type="range" min="0" max="25" value="15" />
+            <div
+              class="outputs"
+              role="group"
+              aria-label="Accepted cue channels"
+            >
               <span id="left">Left</span><span id="right">Right</span
               ><span id="audio">Audio</span>
             </div>
             <p id="lastCue">No cue accepted.</p>
           </section>
-          <section class="card">
-            <h2>Session controls</h2>
-            <label
-              >Demo input<select id="scenario">
-                <option value="auto">Automatic sequence</option>
-                <option value="reference">Reference signal</option>
-                <option value="shift">Paired signal shift</option>
-                <option value="artifact">Sensor artifact</option>
-              </select></label
-            >
+          <section class="controls" aria-labelledby="controls-title">
+            <h2 id="controls-title">Session controls</h2>
+            <label for="scenario">Demo input</label>
+            <select id="scenario">
+              <option value="auto">Automatic sequence</option>
+              <option value="reference">Reference signal</option>
+              <option value="shift">Paired signal shift</option>
+              <option value="artifact">Sensor artifact</option>
+            </select>
             <button id="calibrate" disabled>Capture new baseline</button>
             <label for="label">Task marker</label>
             <div class="marker">
-              <input
-                id="label"
-                maxlength="64"
-                placeholder="e.g. Reading"
-              /><button id="mark" disabled>Add</button>
+              <input id="label" maxlength="64" placeholder="e.g. Reading" />
+              <button id="mark" disabled>Add</button>
             </div>
             <p id="record">Session records stay in this tab.</p>
           </section>
         </aside>
       </div>
     </main>
-    <footer>
-      CorteDeck · Rev-A bench software<span>Local session console</span>
-    </footer>
   </body>
 </html>

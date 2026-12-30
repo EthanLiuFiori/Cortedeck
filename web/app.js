@@ -263,7 +263,7 @@ function chart(canvas, kind, s) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, w, h);
   ctx.font = "11px Consolas, monospace";
-  const left = w < 450 ? 66 : 82,
+  const left = w < 450 ? 56 : 70,
     right = 9,
     top = 7,
     bottom = 21,
@@ -274,18 +274,18 @@ function chart(canvas, kind, s) {
   const x = (t) => left + ((t - end + span) / span) * (w - left - right);
   for (let i = 0; i <= 4; i++) {
     const xx = left + (i * (w - left - right)) / 4;
-    ctx.strokeStyle = "#28434b";
+    ctx.strokeStyle = "#3a4941";
     ctx.beginPath();
     ctx.moveTo(xx, top);
     ctx.lineTo(xx, h - bottom);
     ctx.stroke();
-    ctx.fillStyle = "#a2b9bf";
+    ctx.fillStyle = "#c0ccc1";
     ctx.textAlign = i === 4 ? "right" : "left";
     ctx.fillText(i === 4 ? "now" : ((i - 4) * span) / 4000 + "s", xx, h - 5);
   }
   ctx.textAlign = "left";
   const indices = $("wave").selectedIndex === 0 ? [0, 1, 4, 5] : [2, 3, 6, 7];
-  const colors = ["#89e1cd", "#93c6ff", "#edbf83", "#cbb8fb"];
+  const colors = ["#bde3a1", "#8fd2cf", "#f3ce8f", "#cfbce3"];
   for (let i = 0; i < 4; i++) {
     const center = top + lane * (i + 0.5),
       idx = kind === "eeg" ? i : indices[i];
@@ -294,17 +294,17 @@ function chart(canvas, kind, s) {
       kind === "eeg"
         ? CorteCore.names[i]
         : ["L short", "L long", "R short", "R long"][i],
-      8,
+      0,
       center - 2,
     );
-    ctx.fillStyle = "#a8bfc4";
+    ctx.fillStyle = "#c0ccc1";
     const latest = points.at(-1)?.v[idx];
     ctx.fillText(
       latest === undefined ? "—" : latest.toFixed(kind === "eeg" ? 1 : 0),
-      8,
+      0,
       center + 11,
     );
-    ctx.strokeStyle = "#28434b";
+    ctx.strokeStyle = "#3a4941";
     ctx.beginPath();
     ctx.moveTo(left, center);
     ctx.lineTo(w - right, center);
